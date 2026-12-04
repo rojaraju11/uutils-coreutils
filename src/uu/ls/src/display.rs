@@ -1495,16 +1495,18 @@ fn calculate_padding_collection(
             padding_collections.block_size = block_size_len.max(padding_collections.block_size);
         }
 
-        let context_len = item.security_context(config).len();
-        let (link_count_len, uname_len, group_len, size_len, _major_len, _minor_len) =
-            display_dir_entry_size(item, config, state);
-        padding_collections.link_count = link_count_len.max(padding_collections.link_count);
-        padding_collections.uname = uname_len.max(padding_collections.uname);
-        padding_collections.group = group_len.max(padding_collections.group);
-        if config.context {
-            padding_collections.context = context_len.max(padding_collections.context);
+        if config.format == Format::Long {
+            let context_len = item.security_context(config).len();
+            let (link_count_len, uname_len, group_len, size_len, _major_len, _minor_len) =
+                display_dir_entry_size(item, config, state);
+            padding_collections.link_count = link_count_len.max(padding_collections.link_count);
+            padding_collections.uname = uname_len.max(padding_collections.uname);
+            padding_collections.group = group_len.max(padding_collections.group);
+            if config.context {
+                padding_collections.context = context_len.max(padding_collections.context);
+            }
+            padding_collections.size = size_len.max(padding_collections.size);
         }
-        padding_collections.size = size_len.max(padding_collections.size);
     }
 
     padding_collections
